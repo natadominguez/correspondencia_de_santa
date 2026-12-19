@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #061021;
+  color: #f6efe2;
+}
+
+.airmail-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b91c1c 0px,
+    #b91c1c 10px,
+    #132a3e 10px,
+    #132a3e 18px,
+    #d97706 18px,
+    #d97706 28px,
+    #132a3e 28px,
+    #132a3e 36px
+  );
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -36px, 0);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 16px), 105vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -38px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  will-change: transform;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+.bell-swinging {
+  display: inline-block;
+  transform-origin: top center;
+  animation: bell-ring 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+    animation: none;
+  }
+  .bell-swinging {
+    animation: none;
+  }
+}
